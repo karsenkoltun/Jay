@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jay Foster AI Tutorial — Learn how to use AI with practical, hands-on training. Free resources, tutorials, and guides to master artificial intelligence tools.">
+    <meta name="author" content="Jay Foster">
+    <meta property="og:title" content="Jay Foster — AI Tutorial">
+    <meta property="og:description" content="Learn how to use AI with practical, hands-on training resources.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://placehold.co/1200x630/2B2B2B/D4622B?text=Jay+Foster+AI">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Jay Foster — AI Tutorial</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========== RESET & VARIABLES ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --orange: #D4622B;
+            --orange-light: #E87A45;
+            --orange-glow: rgba(212, 98, 43, 0.12);
+            --charcoal: #1E1E1E;
+            --charcoal-mid: #2B2B2B;
+            --charcoal-light: #3A3A3A;
+            --gray-warm: #A09890;
+            --gray-text: #B0A89E;
+            --cream: #F5F2EE;
+            --cream-dark: #EDE9E4;
+            --white: #FAFAF8;
+            --font: 'Open Sans', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: var(--font);
+            color: var(--charcoal);
+            background: var(--white);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ========== SCROLL ANIMATIONS ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+        .reveal-delay-5 { transition-delay: 0.5s; }
+
+        /* ========== NAVIGATION ========== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(30, 30, 30, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .logo {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-accent {
+            color: var(--orange);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray-text);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            transition: color 0.25s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--orange);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--orange);
+            color: #fff !important;
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: background 0.25s ease, transform 0.2s ease !important;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--orange-light) !important;
+            transform: translateY(-1px);
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            background: var(--charcoal);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(212, 98, 43, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 98, 43, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 32px 80px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 98, 43, 0.1);
+            border: 1px solid rgba(212, 98, 43, 0.2);
+            color: var(--orange-light);
+            padding: 8px 18px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeUp 0.6s 0.2s forwards;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            max-width: 700px;
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeUp 0.6s 0.35s forwards;
+        }
+
+        .hero h1 span {
+            color: var(--orange);
+        }
+
+        .hero-sub {
+            font-size: 1.15rem;
+            color: var(--gray-warm);
+            max-width: 520px;
+            line-height: 1.75;
+            margin-bottom: 44px;
+            font-weight: 400;
+            opacity: 0;
+            animation: fadeUp 0.6s 0.5s forwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 0.6s 0.65s forwards;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--orange);
+            color: #fff;
+            padding: 16px 36px;
+            border-radius: 8px;
+            font-family: var(--font);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--orange-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(212, 98, 43, 0.3);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--gray-text);
+            padding: 16px 36px;
+            border-radius: 8px;
+            font-family: var(--font);
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-secondary:hover {
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* ========== SECTIONS SHARED ========== */
+        .section {
+            padding: 100px 32px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 700;
+            color: var(--charcoal);
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+            margin-bottom: 20px;
+        }
+
+        .section-sub {
+            font-size: 1.05rem;
+            color: var(--gray-warm);
+            max-width: 560px;
+            line-height: 1.75;
+        }
+
+        /* ========== ABOUT ========== */
+        .about {
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-top: 60px;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image-inner {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background: var(--cream-dark);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .about-image-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-image-accent {
+            position: absolute;
+            bottom: -16px;
+            right: -16px;
+            width: 120px;
+            height: 120px;
+            border: 2px solid var(--orange);
+            border-radius: 12px;
+            z-index: -1;
+        }
+
+        .about-text h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+        }
+
+        .about-text p {
+            color: #5A5550;
+            font-size: 1rem;
+            line-height: 1.85;
+            margin-bottom: 16px;
+        }
+
+        .about-stat-row {
+            display: flex;
+            gap: 40px;
+            margin-top: 36px;
+            padding-top: 32px;
+            border-top: 1px solid var(--cream-dark);
+        }
+
+        .about-stat-num {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--orange);
+            letter-spacing: -0.02em;
+            line-height: 1;
+        }
+
+        .about-stat-label {
+            font-size: 0.8rem;
+            color: var(--gray-warm);
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        /* ========== BENEFITS ========== */
+        .benefits {
+            background: var(--cream);
+        }
+
+        .benefits-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .benefits-header .section-sub {
+            margin: 0 auto;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .benefit-card {
+            background: var(--white);
+            padding: 40px 32px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--orange);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.35s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.06);
+        }
+
+        .benefit-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .benefit-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--orange-glow);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 1.4rem;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+        }
+
+        .benefit-card p {
+            font-size: 0.92rem;
+            color: #6B6560;
+            line-height: 1.7;
+        }
+
+        /* ========== RESOURCES ========== */
+        .resources {
+            background: var(--white);
+        }
+
+        .resources-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .resources-header .section-sub {
+            margin: 0 auto;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .resource-card {
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--white);
+            border: 1px solid var(--cream-dark);
+            transition: all 0.35s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.07);
+        }
+
+        .resource-thumb {
+            width: 100%;
+            aspect-ratio: 16/10;
+            background: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .resource-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .resource-body {
+            padding: 28px 24px;
+        }
+
+        .resource-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--orange);
+            background: var(--orange-glow);
+            padding: 4px 12px;
+            border-radius: 100px;
+            margin-bottom: 14px;
+        }
+
+        .resource-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 10px;
+            letter-spacing: -0.01em;
+            line-height: 1.4;
+        }
+
+        .resource-card p {
+            font-size: 0.88rem;
+            color: #6B6560;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .resource-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--orange);
+            text-decoration: none;
+            transition: gap 0.2s ease;
+        }
+
+        .resource-link:hover {
+            gap: 10px;
+        }
+
+        /* ========== CONTACT ========== */
+        .contact {
+            background: var(--charcoal);
+            color: #fff;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .contact .section-title {
+            color: #fff;
+        }
+
+        .contact .section-sub {
+            color: var(--gray-text);
+        }
+
+        .contact-info {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .contact-info-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(212, 98, 43, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-info-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--orange);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .contact-info-text {
+            font-size: 0.95rem;
+            color: var(--gray-text);
+        }
+
+        .contact-info-text strong {
+            display: block;
+            color: #fff;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .contact-form {
+            background: var(--charcoal-mid);
+            padding: 44px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--gray-text);
+            margin-bottom: 8px;
+            letter-spacing: 0.02em;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            background: var(--charcoal-light);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-family: var(--font);
+            font-size: 0.92rem;
+            color: #fff;
+            outline: none;
+            transition: border-color 0.25s ease;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--orange);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-submit {
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #161616;
+            padding: 60px 32px 32px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .footer-logo {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        .footer-logo span {
+            color: var(--orange);
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-socials a {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+        }
+
+        .footer-socials a:hover {
+            background: var(--orange);
+            transform: translateY(-2px);
+        }
+
+        .footer-socials a svg {
+            width: 18px;
+            height: 18px;
+            fill: #fff;
+        }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 28px;
+        }
+
+        .footer-copy {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.3);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--orange);
+        }
+
+        /* ========== MOBILE RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .about-grid {
+                gap: 48px;
+            }
+
+            .benefits-grid,
+            .resources-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-grid {
+                gap: 48px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--charcoal);
+                flex-direction: column;
+                justify-content: center;
+                gap: 32px;
+                transition: right 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.2rem;
+                color: #fff;
+            }
+
+            .nav-cta {
+                margin-top: 16px;
+                padding: 14px 32px;
+                font-size: 1rem;
+            }
+
+            .hero-content {
+                padding: 140px 24px 80px;
+            }
+
+            .section {
+                padding: 72px 24px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-image {
+                order: -1;
+            }
+
+            .about-stat-row {
+                gap: 28px;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .contact-form {
+                padding: 28px 24px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-top {
+                flex-direction: column;
+                gap: 24px;
+                text-align: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                width: fit-content;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .about-stat-row {
+                flex-wrap: wrap;
+            }
+
+            .nav-inner {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="logo">Jay Foster <span class="logo-accent">AI</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about" onclick="closeMenu()">About</a></li>
+                <li><a href="#benefits" onclick="closeMenu()">Benefits</a></li>
+                <li><a href="#resources" onclick="closeMenu()">Resources</a></li>
+                <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+                <li><a href="#contact" class="nav-cta" onclick="closeMenu()">Join Free</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+            <div class="hero-label">⚡ AI Training for Everyone</div>
+            <h1>Learn to use <span>AI</span> before it replaces the people who didn't.</h1>
+            <p class="hero-sub">Practical, no-fluff tutorials that teach you how to actually use artificial intelligence tools in your work and life. No tech background needed.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">Join Free →</a>
+                <a href="#about" class="btn-secondary">Learn More ↓</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about section" id="about">
+        <div class="container">
+            <span class="section-label reveal">About</span>
+            <div class="about-grid">
+                <div class="about-image reveal reveal-delay-1">
+                    <div class="about-image-inner">
+                        <img src="https://placehold.co/600x750/EDE9E4/2B2B2B?text=Jay+Foster" alt="Jay Foster">
+                    </div>
+                    <div class="about-image-accent"></div>
+                </div>
+                <div class="about-text reveal reveal-delay-2">
+                    <h3>Helping everyday people unlock the power of AI, one tutorial at a time.</h3>
+                    <p>I'm Jay Foster and I believe AI isn't just for engineers and developers. It's for marketers, students, creators, small business owners, and anyone who wants to work smarter. I break down the most powerful AI tools into simple, actionable lessons you can use right away.</p>
+                    <p>Whether you're just hearing about ChatGPT for the first time or you want to automate half your workflow, there's something here for you. No jargon. No gatekeeping. Just clear, real tutorials that make AI make sense.</p>
+                    <div class="about-stat-row">
+                        <div>
+                            <div class="about-stat-num">50+</div>
+                            <div class="about-stat-label">Tutorials</div>
+                        </div>
+                        <div>
+                            <div class="about-stat-num">10K+</div>
+                            <div class="about-stat-label">Community</div>
+                        </div>
+                        <div>
+                            <div class="about-stat-num">100%</div>
+                            <div class="about-stat-label">Free to Start</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="benefits section" id="benefits">
+        <div class="container">
+            <div class="benefits-header">
+                <span class="section-label reveal">Why Learn With Jay</span>
+                <h2 class="section-title reveal reveal-delay-1">AI isn't complicated.<br>Bad teaching is.</h2>
+                <p class="section-sub reveal reveal-delay-2">Here's what makes learning with Jay different from every other AI tutorial out there.</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card reveal reveal-delay-1">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>Built for Beginners</h3>
+                    <p>No coding, no confusing terminology. Every tutorial assumes zero tech background and walks you through step by step.</p>
+                </div>
+                <div class="benefit-card reveal reveal-delay-2">
+                    <div class="benefit-icon">⚡</div>
+                    <h3>Actionable Immediately</h3>
+                    <p>Every lesson gives you something you can use right now. Save time at work today, not after finishing a 40-hour course.</p>
+                </div>
+                <div class="benefit-card reveal reveal-delay-3">
+                    <div class="benefit-icon">🔄</div>
+                    <h3>Always Up to Date</h3>
+                    <p>AI moves fast. New tools, features, and workflows get added constantly so you're never behind the curve.</p>
+                </div>
+                <div class="benefit-card reveal reveal-delay-4">
+                    <div class="benefit-icon">🧠</div>
+                    <h3>Real-World Use Cases</h3>
+                    <p>From writing emails to automating reports to generating content. You'll see exactly how AI fits into the work you already do.</p>
+                </div>
+                <div class="benefit-card reveal reveal-delay-5">
+                    <div class="benefit-icon">🤝</div>
+                    <h3>Community Support</h3>
+                    <p>Join thousands of people learning alongside you. Ask questions, share wins, and stay motivated with a real community.</p>
+                </div>
+                <div class="benefit-card reveal reveal-delay-1">
+                    <div class="benefit-icon">🔓</div>
+                    <h3>Free to Get Started</h3>
+                    <p>No paywall to prove value. Start learning immediately and upgrade only when you want to go deeper.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section class="resources section" id="resources">
+        <div class="container">
+            <div class="resources-header">
+                <span class="section-label reveal">Resources</span>
+                <h2 class="section-title reveal reveal-delay-1">Start learning now.</h2>
+                <p class="section-sub reveal reveal-delay-2">Tutorials, guides, and tools to get you up and running with AI. New content drops weekly.</p>
+            </div>
+            <div class="resources-grid">
+                <div class="resource-card reveal reveal-delay-1">
+                    <div class="resource-thumb">
+                        <img src="https://placehold.co/600x375/EDE9E4/2B2B2B?text=ChatGPT+101" alt="ChatGPT 101">
+                    </div>
+                    <div class="resource-body">
+                        <span class="resource-tag">Beginner</span>
+                        <h3>ChatGPT 101: The Complete Starter Guide</h3>
+                        <p>Everything you need to know to start using ChatGPT like a pro in under 30 minutes.</p>
+                        <a href="#" class="resource-link">Read Guide →</a>
+                    </div>
+                </div>
+                <div class="resource-card reveal reveal-delay-2">
+                    <div class="resource-thumb">
+                        <img src="https://placehold.co/600x375/EDE9E4/2B2B2B?text=AI+Prompts" alt="AI Prompts">
+                    </div>
+                    <div class="resource-body">
+                        <span class="resource-tag">Guide</span>
+                        <h3>50 AI Prompts That Actually Work</h3>
+                        <p>Copy-paste prompts for writing, marketing, research, and productivity. Tested and proven.</p>
+                        <a href="#" class="resource-link">Get Prompts →</a>
+                    </div>
+                </div>
+                <div class="resource-card reveal reveal-delay-3">
+                    <div class="resource-thumb">
+                        <img src="https://placehold.co/600x375/EDE9E4/2B2B2B?text=AI+Tools" alt="AI Tools">
+                    </div>
+                    <div class="resource-body">
+                        <span class="resource-tag">Tool Kit</span>
+                        <h3>The Best Free AI Tools in 2025</h3>
+                        <p>A curated list of the top free AI tools you should be using right now, with tutorials for each.</p>
+                        <a href="#" class="resource-link">Explore Tools →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact section" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="reveal">
+                    <span class="section-label">Get in Touch</span>
+                    <h2 class="section-title">Ready to start<br>learning AI?</h2>
+                    <p class="section-sub">Drop your info and I'll send you free resources, new tutorials, and early access to everything I build.</p>
+                    <div class="contact-info">
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            </div>
+                            <div class="contact-info-text">
+                                <strong>Email</strong>
+                                hello@jayfoster.ai
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                            </div>
+                            <div class="contact-info-text">
+                                <strong>Social</strong>
+                                @itsjayfoster
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal reveal-delay-2">
+                    <div class="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" placeholder="Jay">
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" placeholder="Foster">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="you@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message (optional)</label>
+                            <textarea id="message" placeholder="What do you want to learn about AI?"></textarea>
+                        </div>
+                        <a href="#" class="btn-primary form-submit" style="justify-content: center;">Join Free →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-top">
+                <a href="#" class="footer-logo">Jay Foster <span>AI</span></a>
+                <div class="footer-socials">
+                    <!-- Instagram -->
+                    <a href="https://instagram.com/itsjayfoster" target="_blank" rel="noopener" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    </a>
+                    <!-- TikTok -->
+                    <a href="https://tiktok.com/@itsjayfoster" target="_blank" rel="noopener" aria-label="TikTok">
+                        <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.46V13a8.28 8.28 0 005.58 2.17v-3.44a4.85 4.85 0 01-3.77-1.27V6.69h3.77z"/></svg>
+                    </a>
+                    <!-- YouTube -->
+                    <a href="https://youtube.com/@itsjayfoster" target="_blank" rel="noopener" aria-label="YouTube">
+                        <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    </a>
+                    <!-- Twitter/X -->
+                    <a href="https://twitter.com/itsjayfoster" target="_blank" rel="noopener" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copy">&copy; 2025 Jay Foster. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger menu
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('open');
+            document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
+        });
+
+        function closeMenu() {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // Scroll reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        revealElements.forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
